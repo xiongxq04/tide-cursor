@@ -27,12 +27,17 @@ def raster(role, size, frame=0, count=1):
     with QPainter(im) as p:
         p.setRenderHint(QPainter.RenderHint.Antialiasing)
         p.scale(size/8, size/8)
-        draw_svg(p, "arrow-a" if role == "working" else role)
-        if role == "working":
-            p.translate(25, 7)
-            p.rotate(360 * frame / count)
-            p.translate(-25, -7)
-            draw_svg(p, "ring")
+        for layer in THEME["roles"][role].get("layers", [{"svg": role}]):
+            if layer.get("spin"):
+                cx, cy = layer["spin"]
+                p.save()
+                p.translate(cx, cy)
+                p.rotate(360 * frame / count)
+                p.translate(-cx, -cy)
+                draw_svg(p, layer["svg"])
+                p.restore()
+            else:
+                draw_svg(p, layer["svg"])
     return im.scaled(size, size, Qt.AspectRatioMode.IgnoreAspectRatio,
                      Qt.TransformationMode.SmoothTransformation)
 
@@ -52,6 +57,28 @@ def build(out=ROOT / "assets"):
             binary = frames[0] if count == 1 else encode_ani(frames, spec["ticks"])
             suffix = "cur" if count == 1 else "ani"
             (out / f"{role}-{size}.{suffix}").write_bytes(binary)
+
+
+def scheme_files():
+    for scheme in THEME["schemes"]:
+        index = THEME["sizes"].index(scheme["size"])
+        for state in THEME["states"]:
+            role = state["static" if scheme["static"] else "role"]
+            spec = THEME["roles"][role]
+            suffix = "ani" if spec.get("frames", 1) > 1 else "cur"
+            yield scheme, state, role, f"{role}-{scheme['size']}.{suffix}", f"{state['id']}.{suffix}"
+
+
+def build_schemes(out, role_dir=ROOT / "assets"):
+    out.mkdir(parents=True, exist_ok=True)
+    written = []
+    for scheme, state, _, source_name, target_name in scheme_files():
+        folder = out / scheme["id"]
+        folder.mkdir(parents=True, exist_ok=True)
+        target = folder / target_name
+        target.write_bytes((role_dir / source_name).read_bytes())
+        written.append(target)
+    return written
 
 
 if __name__ == "__main__":
