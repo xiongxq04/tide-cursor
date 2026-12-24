@@ -1,6 +1,6 @@
 [project]
 name = "mouse-ds"
-version = "0.1.0a3"
+version = "0.1.0rc1"
 requires-python = ">=3.11"
 dependencies = [
     "PySide6-Essentials>=6.10,<7",
@@ -16,3 +16,6 @@ dev = [
 [tool.uv]
 package = false
 environments = ["sys_platform == 'win32'"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

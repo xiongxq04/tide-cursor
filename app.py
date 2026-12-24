@@ -257,7 +257,7 @@ class Studio(QWidget):
             text(p,144,44,"指针试用",16,MUTED)
             box(p,(717,33,8,8),"#24ad87",4)
             text(p,735,43,"仅在试用区内生效",14,MUTED)
-            text(p,925,43,"α  03",14,BLUE,True,True)
+            text(p,925,43,"rc  01",14,BLUE,True,True)
             box(p,(0,72,960,1),"#e0e9f2",0)
             dirty = p.worldTransform().inverted()[0].mapRect(QRectF(event.rect()))
             if dirty.left() < 246:
