@@ -1,0 +1,12 @@
+{
+  "name": "潮汐",
+  "palette": {"ink":"#102B49", "white":"#F8FBFF", "blue":"#2677D9", "aqua":"#78D7F5"},
+  "sizes": [32, 48],
+  "roles": {
+    "arrow-a": {"hotspots": [[4, 2], [6, 3]]},
+    "arrow-b": {"hotspots": [[4, 2], [6, 3]]},
+    "hand": {"hotspots": [[11, 2], [17, 3]]},
+    "text": {"hotspots": [[16, 16], [24, 24]]},
+    "working": {"hotspots": [[4, 2], [6, 3]], "frames": 12, "ticks": 5}
+  }
+}

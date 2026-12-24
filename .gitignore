@@ -1,0 +1,12 @@
+.venv/
+.uv-cache/
+.uv-python/
+.pytest_cache/
+__pycache__/
+*.pyc
+build/
+dist/
+*.spec
+
+# 第三方参考源码（Clickgen，仅用于性能对比，不参与构建）
+clickgen-main/

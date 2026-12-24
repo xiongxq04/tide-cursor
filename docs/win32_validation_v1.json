@@ -1,0 +1,172 @@
+[
+  {
+    "file": "arrow-a-32.cur",
+    "width": 32,
+    "hotspot": [
+      4,
+      2
+    ],
+    "frames": 1,
+    "ticks_per_frame": 0,
+    "win32": [
+      32,
+      32,
+      4,
+      2
+    ],
+    "status": "pass"
+  },
+  {
+    "file": "arrow-b-32.cur",
+    "width": 32,
+    "hotspot": [
+      4,
+      2
+    ],
+    "frames": 1,
+    "ticks_per_frame": 0,
+    "win32": [
+      32,
+      32,
+      4,
+      2
+    ],
+    "status": "pass"
+  },
+  {
+    "file": "hand-32.cur",
+    "width": 32,
+    "hotspot": [
+      11,
+      2
+    ],
+    "frames": 1,
+    "ticks_per_frame": 0,
+    "win32": [
+      32,
+      32,
+      11,
+      2
+    ],
+    "status": "pass"
+  },
+  {
+    "file": "text-32.cur",
+    "width": 32,
+    "hotspot": [
+      16,
+      16
+    ],
+    "frames": 1,
+    "ticks_per_frame": 0,
+    "win32": [
+      32,
+      32,
+      16,
+      16
+    ],
+    "status": "pass"
+  },
+  {
+    "file": "working-32.ani",
+    "width": 32,
+    "hotspot": [
+      4,
+      2
+    ],
+    "frames": 12,
+    "ticks_per_frame": 5,
+    "win32": [
+      32,
+      32,
+      4,
+      2
+    ],
+    "status": "pass"
+  },
+  {
+    "file": "arrow-a-48.cur",
+    "width": 48,
+    "hotspot": [
+      6,
+      3
+    ],
+    "frames": 1,
+    "ticks_per_frame": 0,
+    "win32": [
+      48,
+      48,
+      6,
+      3
+    ],
+    "status": "pass"
+  },
+  {
+    "file": "arrow-b-48.cur",
+    "width": 48,
+    "hotspot": [
+      6,
+      3
+    ],
+    "frames": 1,
+    "ticks_per_frame": 0,
+    "win32": [
+      48,
+      48,
+      6,
+      3
+    ],
+    "status": "pass"
+  },
+  {
+    "file": "hand-48.cur",
+    "width": 48,
+    "hotspot": [
+      17,
+      3
+    ],
+    "frames": 1,
+    "ticks_per_frame": 0,
+    "win32": [
+      48,
+      48,
+      17,
+      3
+    ],
+    "status": "pass"
+  },
+  {
+    "file": "text-48.cur",
+    "width": 48,
+    "hotspot": [
+      24,
+      24
+    ],
+    "frames": 1,
+    "ticks_per_frame": 0,
+    "win32": [
+      48,
+      48,
+      24,
+      24
+    ],
+    "status": "pass"
+  },
+  {
+    "file": "working-48.ani",
+    "width": 48,
+    "hotspot": [
+      6,
+      3
+    ],
+    "frames": 12,
+    "ticks_per_frame": 5,
+    "win32": [
+      48,
+      48,
+      6,
+      3
+    ],
+    "status": "pass"
+  }
+]
