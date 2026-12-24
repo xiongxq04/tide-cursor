@@ -41,7 +41,16 @@
 
 ## 安装与试用（完整主题 0.1.0-rc.2）
 
-1. 到 [Releases](https://github.com/xiongxq04/tide-cursor/releases) 下载 `Tide-0.1.0-rc.2.zip` 并解压（或使用本地 `dist/Tide-0.1.0-rc.2.zip`）。
+### 方式一：设置窗口 exe（推荐）
+
+1. 到 [Releases](https://github.com/xiongxq04/tide-cursor/releases) 下载 `Tide-0.1.0-rc.2.exe`（或使用本地 `dist/Tide-0.1.0-rc.2.exe`），双击打开，无需安装 Python、无需管理员权限。
+2. 默认停在「方案设置」页：点选四张方案卡片之一（32 / 48 px × 常规 / 静态），点「应用到系统」立即对全系统生效。
+3. 首次应用自动备份原指针设置到 `%LOCALAPPDATA%\Tide\backup.json`；点「恢复安装前指针」即可切回原设置。点「系统指针设置」可打开系统 `main.cpl` 面板。
+4. 顶栏切到「点选试用」可在窗口内试 A1 / 侧脸对照 / 系统指针并做点选计时测试；文件复制到本机固定目录，关闭窗口不影响已应用的指针。
+
+### 方式二：PowerShell 方案包（纯指针文件）
+
+1. 从 Releases 下载 `Tide-0.1.0-rc.2.zip` 并解压（或使用本地 `dist/Tide-0.1.0-rc.2.zip`）。
 2. 在解压目录运行 PowerShell（无需管理员权限）：
 
    ```powershell
@@ -72,9 +81,10 @@ $py = ".\.venv\Scripts\python.exe"
 & $py review.py             # 生成 docs/Tide_review_v1.png 与 docs/Tide_states_v1.png
 & $py verify.py             # 解析并回读角色资源与 4 套方案，写出 docs/win32_validation_v2.json
 & $py -m pytest -q          # 运行自动测试
-& $py app.py                # 打开试用窗口（--check 可无窗口自检）
+& $py app.py                # 打开设置 + 试用窗口（--check 可无窗口自检）
 & $py package_theme.py      # 生成完整主题候选包 dist/Tide-0.1.0-rc.2/ 与 .zip
-.\package.ps1               # 用 PyInstaller 打包试用窗口 exe（alpha.3 原型）
+& $py build_exe.py          # 打包单文件设置/试用 exe 到 dist/Tide-0.1.0-rc.2.exe
+.\package.ps1               # 用 PyInstaller 打包旧 alpha.3 原型试用窗口
 ```
 
 激活虚拟环境后也可以直接运行 `python app.py`。
@@ -94,7 +104,8 @@ $py = ".\.venv\Scripts\python.exe"
 
 ```
 .
-├─ app.py                试用窗口：测试区、点选计时、样式/尺寸/背景切换
+├─ app.py                单窗口双视图：方案设置（应用/恢复/系统面板）+ 点选试用测试区
+├─ scheme_manager.py     HKCU 方案安装、应用、备份与恢复（winreg 直写，测试可隔离）
 ├─ theme/                原创 SVG 与主题参数（唯一设计源）
 │  ├─ tide.json          配色、尺寸、热点、帧数与节奏、17 状态映射、4 套方案
 │  └─ *.svg              20 个原创图形（arrow-a/b、help、wait、crosshair、pen 等）
@@ -107,7 +118,8 @@ $py = ".\.venv\Scripts\python.exe"
 ├─ package_theme.py      组装完整主题候选包（cursors/、脚本、manifest、README、preview）
 ├─ packaging/            安装 / 卸载脚本与包内 README
 ├─ assets/               生成好的角色指针文件与预览图
-├─ tests/                pytest：资源重建、方案映射、交互事件、系统指针配置、动画帧绘制
+├─ tests/                pytest：资源重建、方案映射、交互事件、设置注册表隔离往返、动画帧绘制
+├─ build_exe.py          PyInstaller 单文件设置/试用窗口打包脚本（输出 dist/Tide-<版本>.exe）
 ├─ docs/                 测试记录、完整主题验证、来源清单、性能复测、验收看板与对照图
 ├─ package.ps1           PyInstaller 试用窗口打包脚本
 ├─ pyproject.toml        项目与依赖声明

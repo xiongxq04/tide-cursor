@@ -1,8 +1,9 @@
-"""Window-local Win32 cursor gallery. No installation or global hooks."""
+"""Tide cursor settings + window-local trial gallery."""
 from pathlib import Path
 from ctypes.wintypes import MSG
 from time import perf_counter
 from math import hypot
+import subprocess
 import sys
 
 from PySide6.QtCore import Qt, QRectF, QPointF
@@ -11,9 +12,10 @@ from PySide6.QtWidgets import QApplication, QWidget, QMessageBox
 
 from cursors import load, load_system, set_cursor, get_cursor, destroy, geometry
 from paint import box, text, fluke, ocean
+import scheme_manager
 
 ROOT = Path(__file__).resolve().parent
-ASSETS = ROOT / "assets"
+ASSETS = (Path(sys._MEIPASS) / "assets") if getattr(sys, "frozen", False) else (ROOT / "assets")
 ROLES = ("arrow-a", "arrow-b", "hand", "text", "working")
 SKY = (270, 127, 658, 264)
 START = (302, 254, 133, 42)
@@ -28,6 +30,13 @@ OPTIONS = [(22, 133 + 75*i, 202, 64) for i in range(3)]
 SIZES = [(26+98*i, 409, 94, 38) for i in range(2)]
 BACKS = [(22+i*70, 514, 62, 54) for i in range(3)]
 LABELS = ["A   正脸抱鱼", "B   侧脸趴尾", "系统指针"]
+TABS = [(280, 21, 136, 32), (424, 21, 136, 32)]
+SCHEME_CARDS = [(270, 156, 314, 124), (604, 156, 314, 124),
+                (270, 296, 314, 124), (604, 296, 314, 124)]
+BTN_APPLY = (270, 452, 216, 52)
+BTN_RESTORE = (502, 452, 208, 52)
+BTN_PANEL = (726, 452, 192, 52)
+SETTINGS_HOT = SCHEME_CARDS + [BTN_APPLY, BTN_RESTORE, BTN_PANEL, *TABS]
 
 
 def inside(rect, pos):
@@ -38,12 +47,24 @@ def inside(rect, pos):
 class Studio(QWidget):
     def __init__(self):
         super().__init__()
-        self.setWindowTitle("潮汐  ·  指针试用")
+        self.setWindowTitle("潮汐  ·  大肥鱼指针")
         self.setWindowIcon(QIcon(str(ASSETS / "arrow-a-48.png")))
         area = self.screen().availableGeometry()
         scale = min(1., (area.height()-55)/640, (area.width()-20)/960)
         self.setFixedSize(round(960*scale), round(640*scale))
         self.setMouseTracking(True)
+        self.page = "settings"
+        self.settings_root = None
+        self.reg_path = "Control Panel\\Cursors"
+        self.refresh_cursors = True
+        self.scheme_choice = "tide-32-normal"
+        self.settings_msg = "点选卡片选方案，再点「应用到系统」立即生效"
+        self.settings_ok = True
+        self.thumb_imgs = {}
+        for size in (32, 48):
+            for role in ("arrow-a", "hand", "help", "wait-static"):
+                self.thumb_imgs[size, role] = QImage(str(ASSETS / f"{role}-{size}.png"))
+        self.active_scheme_id = None
         self.mode, self.n, self.bg = 0, 32, 0
         self.over = (-1,-1)
         self.drag = None
@@ -68,6 +89,51 @@ class Studio(QWidget):
         self.linefont.setPixelSize(17)
         fm = QFontMetricsF(self.linefont)
         self.columns = [510 + fm.horizontalAdvance(LINE[:i]) for i in range(len(LINE)+1)]
+        self.refresh_settings_state()
+        if self.active_scheme_id is not None:
+            self.scheme_choice = self.active_scheme_id
+
+    def refresh_settings_state(self):
+        self.active_scheme_id = scheme_manager.current_scheme(self.settings_root, self.reg_path)
+
+    def set_page(self, page):
+        if self.page == page:
+            return
+        if page == "settings" and get_cursor() in self.handles.values():
+            set_cursor(self.stock["arrow"])
+        self.page = page
+        self.over = (-1, -1)
+        self.drag = None
+        if page == "settings":
+            self.refresh_settings_state()
+        self.update()
+
+    def apply_selected(self):
+        try:
+            name = scheme_manager.install_apply(self.scheme_choice, self.settings_root,
+                                                self.reg_path, self.refresh_cursors)
+            self.settings_msg = f"已应用「{name}」，整个 Windows 立即生效"
+            self.settings_ok = True
+        except Exception as error:
+            self.settings_msg = f"应用失败：{error}"
+            self.settings_ok = False
+        self.refresh_settings_state()
+        self.update()
+
+    def restore_original(self):
+        try:
+            ok = scheme_manager.restore_original(self.settings_root, self.reg_path,
+                                                 self.refresh_cursors)
+            self.settings_msg = "已恢复首次应用前保存的指针设置" if ok else "没有找到备份，未做改动"
+            self.settings_ok = ok
+        except Exception as error:
+            self.settings_msg = f"恢复失败：{error}"
+            self.settings_ok = False
+        self.refresh_settings_state()
+        self.update()
+
+    def open_panel(self):
+        subprocess.Popen(["rundll32.exe", "shell32.dll,Control_RunDLL", "main.cpl,,1"])
 
     def local(self, q):
         return (q.x()*960/self.width(), q.y()*640/self.height())
@@ -80,6 +146,8 @@ class Studio(QWidget):
         return self.mode, self.n, self.bg
 
     def cursor_at(self, pos):
+        if self.page == "settings":
+            return self.stock["hand"] if any(inside(r, pos) for r in SETTINGS_HOT) else self.stock["arrow"]
         role = "arrow"
         if self.drag == "split":
             return self.stock["drag"]
@@ -113,6 +181,11 @@ class Studio(QWidget):
 
     def hover_area(self, pos):
         # Only these areas change appearance when the pointer crosses their edge.
+        if self.page == "settings":
+            for rect in SETTINGS_HOT:
+                if inside(rect, pos):
+                    return rect
+            return None
         if inside(SKY, pos):
             return START if self.step is None and inside(START, pos) else None
         for rect in (LINK, COPY, WAIT):
@@ -183,6 +256,24 @@ class Studio(QWidget):
             return
         self.over = pos = self.local(event.position())
         x,y = pos
+        for rect, page in zip(TABS, ("settings", "trial")):
+            if inside(rect, pos):
+                self.set_page(page)
+                return
+        if self.page == "settings":
+            cfg = scheme_manager.load_config()
+            for rect, scheme in zip(SCHEME_CARDS, cfg["schemes"]):
+                if inside(rect, pos):
+                    self.scheme_choice = scheme["id"]
+                    self.update()
+                    return
+            if inside(BTN_APPLY, pos):
+                self.apply_selected()
+            elif inside(BTN_RESTORE, pos):
+                self.restore_original()
+            elif inside(BTN_PANEL, pos):
+                self.open_panel()
+            return
         for choices, attr, values in [(OPTIONS,"mode",(0,1,2)),(SIZES,"n",(32,48)),(BACKS,"bg",(0,1,2))]:
             for rect,value in zip(choices,values):
                 if inside(rect,pos):
@@ -226,7 +317,7 @@ class Studio(QWidget):
             else:
                 self.reset()
                 self.update()
-        elif event.key() in (Qt.Key.Key_A,Qt.Key.Key_B,Qt.Key.Key_S):
+        elif event.key() in (Qt.Key.Key_A,Qt.Key.Key_B,Qt.Key.Key_S) and self.page == "trial":
             self.choose("mode", [Qt.Key.Key_A,Qt.Key.Key_B,Qt.Key.Key_S].index(event.key()))
         elif event.key()==Qt.Key.Key_C and event.modifiers() & Qt.KeyboardModifier.ControlModifier:
             i,j=sorted(self.selected)
@@ -254,11 +345,24 @@ class Studio(QWidget):
             box(p,(24,17,40,40),BLUE,12)
             fluke(p,44,39,0.31,"#ffffff")
             text(p,77,46,"潮汐",23,DARK,True)
-            text(p,144,44,"指针试用",16,MUTED)
-            box(p,(717,33,8,8),"#24ad87",4)
-            text(p,735,43,"仅在试用区内生效",14,MUTED)
+            box(p,(276,17,288,40),"#eef3f8",20)
+            for rect, label, page in zip(TABS, ("方案设置", "点选试用"), ("settings", "trial")):
+                active = self.page == page
+                if active:
+                    box(p,rect,"#ffffff",16,"#d5e2ee")
+                tx = rect[0] + rect[2]/2
+                text(p,tx,rect[1]+22,label,15,BLUE if active else MUTED,active,True)
+            if self.page == "settings":
+                box(p,(772,33,8,8),"#24ad87" if self.active_scheme_id else "#9aa9b8",4)
+                text(p,788,43,"潮汐正在生效" if self.active_scheme_id else "当前非潮汐指针",13,MUTED)
+            else:
+                box(p,(717,33,8,8),"#24ad87",4)
+                text(p,735,43,"仅在试用区内生效",14,MUTED)
             text(p,925,43,"rc  02",14,BLUE,True,True)
             box(p,(0,72,960,1),"#e0e9f2",0)
+            if self.page == "settings":
+                self.settings_page(p)
+                return
             dirty = p.worldTransform().inverted()[0].mapRect(QRectF(event.rect()))
             if dirty.left() < 246:
                 self.sidebar(p)
@@ -266,6 +370,63 @@ class Studio(QWidget):
                 self.scene(p)
             if dirty.right() >= 246 and dirty.bottom() > 403:
                 self.samples(p)
+
+    def settings_page(self, p):
+        cfg = scheme_manager.load_config()
+        p.fillRect(0, 73, 246, 567, QColor("#ffffff"))
+        text(p, 25, 114, "当前系统指针", 15, DARK, True)
+        box(p, (22, 128, 202, 92), "#f6f9fc", 12, "#e1e9f1")
+        active_scheme = next((s for s in cfg["schemes"] if s["id"] == self.active_scheme_id), None)
+        thumb_role = "arrow-a"
+        if active_scheme:
+            thumb_size = active_scheme["size"]
+            thumb_path = ASSETS / f"arrow-a-{thumb_size}.png"
+            p.drawImage(QRectF(34, 145, 56, 56), QImage(str(thumb_path)))
+            name = active_scheme["name"]
+        else:
+            p.drawImage(QRectF(34, 145, 56, 56), self.images["arrow-a", 48])
+            name = "非潮汐方案"
+        text(p, 100, 165, name, 13, DARK, True)
+        text(p, 100, 190, "正在生效" if active_scheme else "可点卡片切换", 12, MUTED)
+
+        text(p, 25, 264, "原指针备份", 15, DARK, True)
+        backed = scheme_manager.has_backup(self.settings_root)
+        text(p, 25, 292, "已自动保存" if backed else "首次应用时保存", 13, BLUE if backed else MUTED, backed)
+        text(p, 25, 316, "恢复只还原指针，不动其他设置", 11, MUTED)
+        ocean(p, (22, 372, 202, 236))
+        p.drawImage(QRectF(82, 440, 84, 84), self.images["arrow-a", 48])
+        text(p, 123, 564, "大肥鱼 · 潮汐", 14, DARK, True, True)
+
+        text(p, 270, 112, "选择潮汐方案", 19, DARK, True)
+        text(p, 270, 137, "应用后对整个 Windows 生效；文件复制到本机固定目录，关闭本窗口不影响使用", 13, MUTED)
+        for i, (rect, scheme) in enumerate(zip(SCHEME_CARDS, cfg["schemes"])):
+            x, y, w, h = rect
+            selected = self.scheme_choice == scheme["id"]
+            hovered = inside(rect, self.over)
+            fill = "#edf5ff" if selected else ("#f6f9fc" if hovered else "#ffffff")
+            box(p, rect, fill, 14, BLUE if selected else "#e1e9f1")
+            text(p, x+20, y+34, scheme["name"], 16, BLUE if selected else DARK, True)
+            is_active = scheme["id"] == self.active_scheme_id
+            tag = "当前方案" if is_active else ("静态" if scheme["static"] else "常规")
+            tag_color = BLUE if is_active else MUTED
+            box(p, (x+w-94, y+16, 74, 25), "#dbeaff" if is_active else "#f0f4f8", 12)
+            text(p, x+w-57, y+34, tag, 11, tag_color, is_active, True)
+            desc = f"{scheme['size']} px  ·  " + ("全部静态" if scheme["static"] else "含两组动画")
+            text(p, x+20, y+61, desc, 12, MUTED)
+            roles = ("arrow-a", "hand", "help", "wait-static" if scheme["static"] else "working")
+            for k, role in enumerate(roles):
+                src = self.images["working", scheme["size"]] if role == "working" else self.thumb_imgs[scheme["size"], role]
+                p.drawImage(QRectF(x+20+k*48, y+72, 38, 38), src)
+
+        box(p, BTN_APPLY, "#134da8" if inside(BTN_APPLY, self.over) else BLUE, 12)
+        text(p, BTN_APPLY[0]+BTN_APPLY[2]/2, BTN_APPLY[1]+33, "应用到系统", 16, "#ffffff", True, True)
+        for rect, label in [(BTN_RESTORE, "恢复安装前指针"), (BTN_PANEL, "系统指针设置")]:
+            box(p, rect, "#f6f9fc" if inside(rect, self.over) else "#ffffff", 12, "#d5e2ee")
+            text(p, rect[0]+rect[2]/2, rect[1]+32, label, 14, DARK, True, True)
+
+        box(p, (270, 524, 648, 66), "#ffffff", 12, "#e1e9f1")
+        text(p, 288, 551, self.settings_msg, 14, BLUE if self.settings_ok else "#d93829", True)
+        text(p, 288, 574, "首次应用自动备份原指针；切回前请确认备份存在。静态版含静态胖鱼阵与固定泡泡。", 12, MUTED)
 
     def sidebar(self,p):
         text(p,25,115,"指针样式",15,DARK,True)
@@ -367,8 +528,14 @@ def main():
         QMessageBox.critical(None,"潮汐 · 打开失败",str(error))
         return 1
     if "--check" in sys.argv:
+        settings_shot = window.grab()
+        window.set_page("trial")
         valid = len(window.handles)==10 and all(not im.isNull() for im in window.images.values())
-        valid = valid and not window.grab().isNull()
+        valid = valid and not window.grab().isNull() and not settings_shot.isNull()
+        cfg = scheme_manager.load_config()
+        valid = valid and len(cfg["schemes"]) == 4
+        valid = valid and all(src.is_file() for s in cfg["schemes"]
+                              for _, src, _ in scheme_manager.scheme_files(cfg, s))
         window.close()
         return 0 if valid else 2
     window.show()

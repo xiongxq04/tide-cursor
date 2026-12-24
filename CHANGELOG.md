@@ -8,6 +8,10 @@
 - 后台运行 `working` 动画改为右上三颗泡泡绕中心旋涡（旋转中心 (25.0, 6.8)，动画仍只落在右上限定区）；忙 `wait` 改为三只小肥鱼背朝外绕中心游动并带不对称泡泡尾迹，中心像素保持透明，alpha 质心偏移仍小于 0.5 px。
 - 静态方案同步改为固定泡泡组与静止三胖鱼阵；链接手/位置/个人选择改为鱼腹袖口（链接手右侧露小尾鳍），候选箭头改净白箭杆+蓝色底带，移动加蓝色中心点。
 - 试用窗口 A/B 标签与版本角标更新为「正脸抱鱼 / 侧脸趴尾」与 `rc 02`；候选包重新生成 `dist/Tide-0.1.0-rc.2.zip`（74 个文件）。
+- 新增设置界面：`app.py` 改为单窗口分段切换「方案设置 / 点选试用」。方案设置页直接调 `scheme_manager.py`（纯 stdlib `winreg`）复制资源到 `%LOCALAPPDATA%\Tide\<版本>\`、备份并注册 4 个方案、立即应用到 HKCU 并支持一键恢复原指针（恢复原注册表值类型）；同时提供「系统指针设置」面板入口。
+- 新增 `build_exe.py` 与 `packaging/tide.ico`：PyInstaller 单文件窗口程序 `dist/Tide-0.1.0-rc.2.exe`（内嵌光标资源与配色参数，免 Python 免 PowerShell 执行策略），发布到 GitHub Release（附 `.exe` 与 `.zip`）。
+- 修复跨进程 PNG 字节稳定性：`build_theme.raster` 固定输出 `dotsPerMeter` 为 3780（96 DPI），消除 `QApplication` 创建与否或屏幕缩放差异导致的 `pHYs` 块漂移；CUR/ANI 像素与字节不变。
+- 新增 `tests/test_settings.py`（隔离 HKCU 键与临时目录验证应用/切换/恢复往返、包内布局一致、设置页按钮点击），全量 pytest 由 20 项增至 23 项。
 
 ## 0.1.0-rc.1 — 2026-12-24
 

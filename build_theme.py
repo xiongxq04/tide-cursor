@@ -38,8 +38,11 @@ def raster(role, size, frame=0, count=1):
                 p.restore()
             else:
                 draw_svg(p, layer["svg"])
-    return im.scaled(size, size, Qt.AspectRatioMode.IgnoreAspectRatio,
-                     Qt.TransformationMode.SmoothTransformation)
+    out = im.scaled(size, size, Qt.AspectRatioMode.IgnoreAspectRatio,
+                    Qt.TransformationMode.SmoothTransformation)
+    out.setDotsPerMeterX(3780)
+    out.setDotsPerMeterY(3780)
+    return out
 
 
 def build(out=ROOT / "assets"):

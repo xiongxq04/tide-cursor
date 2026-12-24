@@ -25,6 +25,8 @@ def window(app):
     before=snapshot()
     widget=Studio()
     widget.winId()
+    click(widget,492,37)
+    assert widget.page=="trial"
     yield widget
     widget.close()
     assert not widget.handles
