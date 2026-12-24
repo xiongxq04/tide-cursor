@@ -1,6 +1,6 @@
 [project]
 name = "mouse-ds"
-version = "0.1.0rc1"
+version = "0.1.0rc2"
 requires-python = ">=3.11"
 dependencies = [
     "PySide6-Essentials>=6.10,<7",

@@ -1,56 +1,419 @@
 {
   "name": "潮汐",
-  "version": "0.1.0-rc.1",
-  "palette": {"ink":"#102B49", "white":"#F8FBFF", "blue":"#2677D9", "aqua":"#78D7F5"},
-  "sizes": [32, 48],
+  "version": "0.1.0-rc.2",
+  "palette": {
+    "ink": "#102B49",
+    "white": "#F8FBFF",
+    "blue": "#4D6BFE",
+    "aqua": "#8FD8FF"
+  },
+  "sizes": [
+    32,
+    48
+  ],
   "roles": {
-    "arrow-a": {"hotspots": [[4, 2], [6, 3]]},
-    "arrow-b": {"hotspots": [[4, 2], [6, 3]]},
-    "hand": {"hotspots": [[11, 2], [17, 3]]},
-    "text": {"hotspots": [[16, 16], [24, 24]]},
-    "working": {"hotspots": [[4, 2], [6, 3]], "frames": 12, "ticks": 5,
-                "layers": [{"svg": "arrow-a"}, {"svg": "ring", "spin": [25, 7]}]},
-    "help": {"hotspots": [[4, 2], [6, 3]]},
-    "crosshair": {"hotspots": [[16, 16], [24, 24]]},
-    "pen": {"hotspots": [[4, 4], [6, 6]]},
-    "no": {"hotspots": [[16, 16], [24, 24]]},
-    "size-ns": {"hotspots": [[16, 16], [24, 24]]},
-    "size-we": {"hotspots": [[16, 16], [24, 24]]},
-    "size-nwse": {"hotspots": [[16, 16], [24, 24]]},
-    "size-nesw": {"hotspots": [[16, 16], [24, 24]]},
-    "size-all": {"hotspots": [[16, 16], [24, 24]]},
-    "up-arrow": {"hotspots": [[16, 2], [24, 3]]},
-    "pin": {"hotspots": [[11, 2], [17, 3]]},
-    "person": {"hotspots": [[11, 2], [17, 3]]},
-    "wait": {"hotspots": [[16, 16], [24, 24]], "frames": 12, "ticks": 5,
-             "layers": [{"svg": "wait", "spin": [16, 16]}]},
-    "wait-static": {"hotspots": [[16, 16], [24, 24]]},
-    "working-static": {"hotspots": [[4, 2], [6, 3]],
-                       "layers": [{"svg": "arrow-a"}, {"svg": "ring-static"}]}
+    "arrow-a": {
+      "hotspots": [
+        [
+          4,
+          2
+        ],
+        [
+          6,
+          3
+        ]
+      ]
+    },
+    "arrow-b": {
+      "hotspots": [
+        [
+          4,
+          2
+        ],
+        [
+          6,
+          3
+        ]
+      ]
+    },
+    "hand": {
+      "hotspots": [
+        [
+          11,
+          2
+        ],
+        [
+          17,
+          3
+        ]
+      ]
+    },
+    "text": {
+      "hotspots": [
+        [
+          16,
+          16
+        ],
+        [
+          24,
+          24
+        ]
+      ]
+    },
+    "working": {
+      "hotspots": [
+        [
+          4,
+          2
+        ],
+        [
+          6,
+          3
+        ]
+      ],
+      "frames": 12,
+      "ticks": 5,
+      "layers": [
+        {
+          "svg": "arrow-a"
+        },
+        {
+          "svg": "ring",
+          "spin": [
+            25.0,
+            6.8
+          ]
+        }
+      ]
+    },
+    "help": {
+      "hotspots": [
+        [
+          4,
+          2
+        ],
+        [
+          6,
+          3
+        ]
+      ]
+    },
+    "crosshair": {
+      "hotspots": [
+        [
+          16,
+          16
+        ],
+        [
+          24,
+          24
+        ]
+      ]
+    },
+    "pen": {
+      "hotspots": [
+        [
+          4,
+          4
+        ],
+        [
+          6,
+          6
+        ]
+      ]
+    },
+    "no": {
+      "hotspots": [
+        [
+          16,
+          16
+        ],
+        [
+          24,
+          24
+        ]
+      ]
+    },
+    "size-ns": {
+      "hotspots": [
+        [
+          16,
+          16
+        ],
+        [
+          24,
+          24
+        ]
+      ]
+    },
+    "size-we": {
+      "hotspots": [
+        [
+          16,
+          16
+        ],
+        [
+          24,
+          24
+        ]
+      ]
+    },
+    "size-nwse": {
+      "hotspots": [
+        [
+          16,
+          16
+        ],
+        [
+          24,
+          24
+        ]
+      ]
+    },
+    "size-nesw": {
+      "hotspots": [
+        [
+          16,
+          16
+        ],
+        [
+          24,
+          24
+        ]
+      ]
+    },
+    "size-all": {
+      "hotspots": [
+        [
+          16,
+          16
+        ],
+        [
+          24,
+          24
+        ]
+      ]
+    },
+    "up-arrow": {
+      "hotspots": [
+        [
+          16,
+          2
+        ],
+        [
+          24,
+          3
+        ]
+      ]
+    },
+    "pin": {
+      "hotspots": [
+        [
+          11,
+          2
+        ],
+        [
+          17,
+          3
+        ]
+      ]
+    },
+    "person": {
+      "hotspots": [
+        [
+          11,
+          2
+        ],
+        [
+          17,
+          3
+        ]
+      ]
+    },
+    "wait": {
+      "hotspots": [
+        [
+          16,
+          16
+        ],
+        [
+          24,
+          24
+        ]
+      ],
+      "frames": 12,
+      "ticks": 5,
+      "layers": [
+        {
+          "svg": "wait",
+          "spin": [
+            16,
+            16
+          ]
+        }
+      ]
+    },
+    "wait-static": {
+      "hotspots": [
+        [
+          16,
+          16
+        ],
+        [
+          24,
+          24
+        ]
+      ]
+    },
+    "working-static": {
+      "hotspots": [
+        [
+          4,
+          2
+        ],
+        [
+          6,
+          3
+        ]
+      ],
+      "layers": [
+        {
+          "svg": "arrow-a"
+        },
+        {
+          "svg": "ring-static"
+        }
+      ]
+    }
   },
   "states": [
-    {"id": "Arrow", "label": "正常选择", "role": "arrow-a", "static": "arrow-a"},
-    {"id": "Help", "label": "帮助选择", "role": "help", "static": "help"},
-    {"id": "AppStarting", "label": "后台运行", "role": "working", "static": "working-static"},
-    {"id": "Wait", "label": "忙", "role": "wait", "static": "wait-static"},
-    {"id": "Crosshair", "label": "精确选择", "role": "crosshair", "static": "crosshair"},
-    {"id": "IBeam", "label": "文本选择", "role": "text", "static": "text"},
-    {"id": "NWPen", "label": "手写", "role": "pen", "static": "pen"},
-    {"id": "No", "label": "不可用", "role": "no", "static": "no"},
-    {"id": "SizeNS", "label": "垂直调整大小", "role": "size-ns", "static": "size-ns"},
-    {"id": "SizeWE", "label": "水平调整大小", "role": "size-we", "static": "size-we"},
-    {"id": "SizeNWSE", "label": "对角调整大小一", "role": "size-nwse", "static": "size-nwse"},
-    {"id": "SizeNESW", "label": "对角调整大小二", "role": "size-nesw", "static": "size-nesw"},
-    {"id": "SizeAll", "label": "移动", "role": "size-all", "static": "size-all"},
-    {"id": "UpArrow", "label": "候选", "role": "up-arrow", "static": "up-arrow"},
-    {"id": "Hand", "label": "链接选择", "role": "hand", "static": "hand"},
-    {"id": "Pin", "label": "位置选择", "role": "pin", "static": "pin"},
-    {"id": "Person", "label": "个人选择", "role": "person", "static": "person"}
+    {
+      "id": "Arrow",
+      "label": "正常选择",
+      "role": "arrow-a",
+      "static": "arrow-a"
+    },
+    {
+      "id": "Help",
+      "label": "帮助选择",
+      "role": "help",
+      "static": "help"
+    },
+    {
+      "id": "AppStarting",
+      "label": "后台运行",
+      "role": "working",
+      "static": "working-static"
+    },
+    {
+      "id": "Wait",
+      "label": "忙",
+      "role": "wait",
+      "static": "wait-static"
+    },
+    {
+      "id": "Crosshair",
+      "label": "精确选择",
+      "role": "crosshair",
+      "static": "crosshair"
+    },
+    {
+      "id": "IBeam",
+      "label": "文本选择",
+      "role": "text",
+      "static": "text"
+    },
+    {
+      "id": "NWPen",
+      "label": "手写",
+      "role": "pen",
+      "static": "pen"
+    },
+    {
+      "id": "No",
+      "label": "不可用",
+      "role": "no",
+      "static": "no"
+    },
+    {
+      "id": "SizeNS",
+      "label": "垂直调整大小",
+      "role": "size-ns",
+      "static": "size-ns"
+    },
+    {
+      "id": "SizeWE",
+      "label": "水平调整大小",
+      "role": "size-we",
+      "static": "size-we"
+    },
+    {
+      "id": "SizeNWSE",
+      "label": "对角调整大小一",
+      "role": "size-nwse",
+      "static": "size-nwse"
+    },
+    {
+      "id": "SizeNESW",
+      "label": "对角调整大小二",
+      "role": "size-nesw",
+      "static": "size-nesw"
+    },
+    {
+      "id": "SizeAll",
+      "label": "移动",
+      "role": "size-all",
+      "static": "size-all"
+    },
+    {
+      "id": "UpArrow",
+      "label": "候选",
+      "role": "up-arrow",
+      "static": "up-arrow"
+    },
+    {
+      "id": "Hand",
+      "label": "链接选择",
+      "role": "hand",
+      "static": "hand"
+    },
+    {
+      "id": "Pin",
+      "label": "位置选择",
+      "role": "pin",
+      "static": "pin"
+    },
+    {
+      "id": "Person",
+      "label": "个人选择",
+      "role": "person",
+      "static": "person"
+    }
   ],
   "schemes": [
-    {"id": "tide-32-normal", "name": "潮汐 32 · 常规", "size": 32, "static": false},
-    {"id": "tide-32-static", "name": "潮汐 32 · 静态", "size": 32, "static": true},
-    {"id": "tide-48-normal", "name": "潮汐 48 · 常规", "size": 48, "static": false},
-    {"id": "tide-48-static", "name": "潮汐 48 · 静态", "size": 48, "static": true}
+    {
+      "id": "tide-32-normal",
+      "name": "潮汐 32 · 常规",
+      "size": 32,
+      "static": false
+    },
+    {
+      "id": "tide-32-static",
+      "name": "潮汐 32 · 静态",
+      "size": 32,
+      "static": true
+    },
+    {
+      "id": "tide-48-normal",
+      "name": "潮汐 48 · 常规",
+      "size": 48,
+      "static": false
+    },
+    {
+      "id": "tide-48-static",
+      "name": "潮汐 48 · 静态",
+      "size": 48,
+      "static": true
+    }
   ]
 }

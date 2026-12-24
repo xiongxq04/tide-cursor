@@ -5,23 +5,23 @@
 [![Python](https://img.shields.io/badge/Python-3.11%2B-3776AB)](pyproject.toml)
 [![License](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
-一套面向 Windows 10 / 11 的极简主题鼠标指针：**瓷白箭头 + 深海蓝轮廓 + 一小截鲸尾**。待机和等待时，鲸尾收成两段绕中心游动的蓝色弧线（水环）。整套指针只用三种颜色，在浅色和深色背景上都能看清。
+一套面向 Windows 10 / 11 的大肥鱼主题鼠标指针：**瓷白箭头 + 正脸圆胖鲸抱鱼配饰**，配品牌蓝 `#4D6BFE`、浅青水花 `#8FD8FF` 与腮红粉 `#FF9EBB`，深藏青描边保证浅色和深色背景上都能看清。链接手袖口露小尾鳍，帮助为气泡问号；后台运行为喷水泡泡旋涡，忙状态为三只小肥鱼绕中心游动（中心保持透明）。
 
 所有图形均为原创 SVG，由项目自带的导出器（Python 实现）编码为 Windows 原生 `.cur` / `.ani` 文件，不依赖 Clickgen、resvg 等第三方工具。
 
-当前版本 **0.1.0-rc.1**：完整主题候选包（17 种状态、32 / 48 px、常规 / 静态两套方案），待实际试用验收。0.1.0-alpha.3 的试用窗口与对照记录保留作参照。
+当前版本 **0.1.0-rc.2**：完整主题候选包（17 种状态、32 / 48 px、常规 / 静态两套方案），外观改为「白箭头 + 大肥鱼配饰」方案 A1，待实际试用验收。0.1.0-rc.1 与 0.1.0-alpha.3 的对照记录保留作参照。
 
 ![潮汐 17 种状态对照](docs/Tide_states_v1.png)
 
 ## 指针预览
 
 - [17 种状态对照图](docs/Tide_states_v1.png)：原尺寸（白 / 深底）与放大热点框，含两个静态变体。
-- [普通箭头 A / B 原型对照](docs/Tide_review_v1.png)：原尺寸对照图，红框标出实际点击热点。A / B 两版候选尚待评审定稿；rc.1 的 Arrow 暂用 A 稿。
+- [普通箭头 A / B 原型对照](docs/Tide_review_v1.png)：原尺寸对照图，红框标出实际点击热点。A1「正脸抱鱼」为默认 Arrow，A2 / `arrow-b`「侧脸趴尾」作对照。
 - [原型试用窗口](docs/Tide_window_v1.png)：0.1.0-alpha.3 的窗口内试用界面。
 
 ## 当前版本包含什么
 
-**完整主题（0.1.0-rc.1）** 覆盖 17 种 Windows 指针状态、两档尺寸、常规 / 静态两套方案，共 4 套方案 68 个文件：
+**完整主题（0.1.0-rc.2）** 覆盖 17 种 Windows 指针状态、两档尺寸、常规 / 静态两套方案，共 4 套方案 68 个文件：
 
 | 方案 ID | 方案名 | 尺寸 | 包含 |
 | --- | --- | --- | --- |
@@ -31,24 +31,24 @@
 | `tide-48-static` | 潮汐 48 · 静态 | 48 px | 17 CUR |
 
 - 状态：正常选择、帮助选择、后台运行、忙、精确选择、文本选择、手写、不可用、垂直 / 水平 / 两组对角调整大小、移动、候选、链接选择、位置选择、个人选择；造型与热点见[完整主题实现与验证](docs/完整主题_实现与验证_v1.md)。
-- 动画：后台运行与忙为 12 帧 / 1 秒；静态版把两处旋转环换为带缺口的静止环。Wait 热点在环心，中心按设计透明。
-- 普通箭头 A / B 两稿仍供评审；rc.1 的 Arrow 暂用 A 稿（尾鳍轮廓），B 稿「内嵌鲸尾」保留在 `assets/` 对照。
-- 安装脚本 `packaging/install.ps1` 把文件装到 `%LOCALAPPDATA%\Tide\0.1.0-rc.1\` 并注册 4 个方案名，不改当前生效指针；`-Scheme` 可立即应用；`uninstall.ps1` 恢复安装前设置并移除本产品资源。
-- **试用窗口**（PySide6，0.1.0-alpha.3 原型）：只在自身测试区域内把指针替换为潮汐，移出区域或关闭窗口即恢复系统指针。不写系统方案、不安装常驻程序、不监听其他应用、不联网；用 10 点定位测试对比 A / B / 系统指针。
+- 动画：后台运行（三泡泡旋涡）与忙（三胖鱼绕圈游）为 12 帧 / 1 秒；静态版分别换为固定三泡泡组与静止三胖鱼阵。Wait 热点在环心，中心按设计透明。
+- 普通箭头默认用 A1「正脸圆胖鱼抱箭头」；B 稿 `arrow-b`「侧脸胖鱼趴箭尾」保留在 `assets/` 对照。
+- 安装脚本 `packaging/install.ps1` 把文件装到 `%LOCALAPPDATA%\Tide\0.1.0-rc.2\` 并注册 4 个方案名，不改当前生效指针；`-Scheme` 可立即应用；`uninstall.ps1` 恢复安装前设置并移除本产品资源。
+- **试用窗口**（PySide6）：加载当前 `assets/` 构建，只在自身测试区域内把指针替换为潮汐，移出区域或关闭窗口即恢复系统指针。不写系统方案、不安装常驻程序、不监听其他应用、不联网；用 10 点定位测试对比 A / B / 系统指针。
 - **验证工具**：`verify.py` 独立解析生成的文件并在 Win32 下回读句柄、热点和动画帧。
 
 尚未验证：重启 / 重新登录后的加载、鼠标属性窗口内下拉选择、100% / 150% 缩放与混合缩放双屏、Windows 10 独立机器、真实手感与误点、普通箭头 A / B 定稿；其余功能（桌宠联动、第二主题）留待下一轮。
 
-## 安装与试用（完整主题 0.1.0-rc.1）
+## 安装与试用（完整主题 0.1.0-rc.2）
 
-1. 到 [Releases](https://github.com/xiongxq04/tide-cursor/releases) 下载 `Tide-0.1.0-rc.1.zip` 并解压（或使用本地 `dist/Tide-0.1.0-rc.1.zip`）。
+1. 到 [Releases](https://github.com/xiongxq04/tide-cursor/releases) 下载 `Tide-0.1.0-rc.2.zip` 并解压（或使用本地 `dist/Tide-0.1.0-rc.2.zip`）。
 2. 在解压目录运行 PowerShell（无需管理员权限）：
 
    ```powershell
    powershell -ExecutionPolicy Bypass -File install.ps1
    ```
 
-   脚本把指针文件复制到 `%LOCALAPPDATA%\Tide\0.1.0-rc.1\cursors\`，首次安装时备份当前指针设置，并在「鼠标属性 → 指针 → 方案」中注册「潮汐 32 · 常规」「潮汐 32 · 静态」「潮汐 48 · 常规」「潮汐 48 · 静态」四个方案名。
+   脚本把指针文件复制到 `%LOCALAPPDATA%\Tide\0.1.0-rc.2\cursors\`，首次安装时备份当前指针设置，并在「鼠标属性 → 指针 → 方案」中注册「潮汐 32 · 常规」「潮汐 32 · 静态」「潮汐 48 · 常规」「潮汐 48 · 静态」四个方案名。
 3. 打开「鼠标属性 → 指针」（`Win + R` 输入 `main.cpl`），在「方案」里选择潮汐方案并点击「应用」。也可以在安装时直接应用：`install.ps1 -Scheme tide-32-normal`。
 4. 恢复与移除：`uninstall.ps1` 恢复安装前保存的指针设置并移除本产品的方案名与文件；`uninstall.ps1 -SystemDefault` 切回 Windows 内置的 Windows Aero 方案再移除。详见包内 `README.md`。
 5. 出现偏移或动画异常时，请记录方案、状态、系统版本与缩放，到 [Issues](https://github.com/xiongxq04/tide-cursor/issues) 反馈。
@@ -73,7 +73,7 @@ $py = ".\.venv\Scripts\python.exe"
 & $py verify.py             # 解析并回读角色资源与 4 套方案，写出 docs/win32_validation_v2.json
 & $py -m pytest -q          # 运行自动测试
 & $py app.py                # 打开试用窗口（--check 可无窗口自检）
-& $py package_theme.py      # 生成完整主题候选包 dist/Tide-0.1.0-rc.1/ 与 .zip
+& $py package_theme.py      # 生成完整主题候选包 dist/Tide-0.1.0-rc.2/ 与 .zip
 .\package.ps1               # 用 PyInstaller 打包试用窗口 exe（alpha.3 原型）
 ```
 
@@ -88,7 +88,7 @@ $py = ".\.venv\Scripts\python.exe"
 | 动画 | 每个 ANI 12 帧、每帧 5/60 秒；`DrawIconEx` 在两档尺寸下均画出 12 张不同帧；后台运行箭身不动，忙的水弧质心恒在画布中心 |
 | 交互 | 3 种样式 × 2 档尺寸 × 3 种背景共 18 轮模拟点选，含误点、拖选、分隔线、链接、切换、取消和关闭 |
 | 隔离 | 测试前后当前用户的系统指针配置保持不变 |
-| 候选包 | 干净目录重建的 74 个包内文件与 `dist/Tide-0.1.0-rc.1` 逐字节一致 |
+| 候选包 | 干净目录重建的 74 个包内文件与 `dist/Tide-0.1.0-rc.2` 逐字节一致 |
 
 ## 目录结构
 
@@ -133,7 +133,7 @@ $py = ".\.venv\Scripts\python.exe"
 - [x] 自研 CUR / ANI 导出器与 Win32 回读验证
 - [x] 试用窗口、10 点定位测试与自动测试
 - [x] 普通箭头移动性能复测
-- [ ] 外观评审：普通箭头 A 稿 / B 稿定稿（rc.1 暂用 A 稿）
+- [ ] 外观评审：rc.2 大肥鱼方向实机试用验收（Arrow 暂用 A1 正脸抱鱼，B 稿侧脸趴尾对照）
 - [x] 补齐其余 13 种 Windows 指针状态与静态方案（0.1.0-rc.1）
 - [x] 安装到当前用户系统指针方案与恢复 / 移除（0.1.0-rc.1）
 - [ ] 高 DPI、多屏实机验证与桌宠联动
@@ -144,4 +144,4 @@ $py = ".\.venv\Scripts\python.exe"
 
 ---
 
-**English** — Tide is a minimalist cursor theme for Windows 10/11: a porcelain-white arrow with a deep-sea-blue outline and a small whale tail, plus animated water-ring states. All cursors are original SVGs compiled to native `.cur` / `.ani` files by this repository's own encoder. Version 0.1.0-rc.1 is a complete-theme candidate covering 17 Windows cursor states at 32 / 48 px, each in animated and static variants, with PowerShell install / restore / uninstall scripts for the current user. The 0.1.0-alpha.3 PySide6 trial window remains available for comparing the A / B arrow designs.
+**English** — Tide is a chubby-whale cursor theme for Windows 10/11: a porcelain-white arrow hugged by a round blue whale mascot with a white belly, pink blush and water spout, DeepSeek brand-blue accents (`#4D6BFE`), bubble-swirl AppStarting and a three-whale swimming ring for Wait. All cursors are original SVGs compiled to native `.cur` / `.ani` files by this repository's own encoder. Version 0.1.0-rc.2 is a complete-theme candidate covering 17 Windows cursor states at 32 / 48 px, each in animated and static variants, with PowerShell install / restore / uninstall scripts for the current user.

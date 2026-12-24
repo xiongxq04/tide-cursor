@@ -22,7 +22,7 @@ def sheet():
             p.drawText(x,y,s)
         label(38,54,"潮汐    /    指针原型",26,bold=True)
         label(744,52,"原尺寸对照     ·     红框标出实际热点像素",15,"#546d87")
-        for i,(role,title) in enumerate(zip(THEME["roles"],["A    尾鳍轮廓","B    内嵌鲸尾","链接选择","文本选择","后台运行"])):
+        for i,(role,title) in enumerate(zip(THEME["roles"],["A1   正脸抱鱼","A2   侧脸趴尾","链接选择","文本选择","后台运行"])):
             x=36+i*204
             label(x+12,105,title,17,bold=True)
             for j,n in enumerate([32,48]):

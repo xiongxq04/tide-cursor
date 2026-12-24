@@ -27,7 +27,7 @@ BLUE, DARK, MUTED = "#1965cc", "#112e4d", "#58718a"
 OPTIONS = [(22, 133 + 75*i, 202, 64) for i in range(3)]
 SIZES = [(26+98*i, 409, 94, 38) for i in range(2)]
 BACKS = [(22+i*70, 514, 62, 54) for i in range(3)]
-LABELS = ["A   尾鳍轮廓", "B   内嵌鲸尾", "系统指针"]
+LABELS = ["A   正脸抱鱼", "B   侧脸趴尾", "系统指针"]
 
 
 def inside(rect, pos):
@@ -257,7 +257,7 @@ class Studio(QWidget):
             text(p,144,44,"指针试用",16,MUTED)
             box(p,(717,33,8,8),"#24ad87",4)
             text(p,735,43,"仅在试用区内生效",14,MUTED)
-            text(p,925,43,"rc  01",14,BLUE,True,True)
+            text(p,925,43,"rc  02",14,BLUE,True,True)
             box(p,(0,72,960,1),"#e0e9f2",0)
             dirty = p.worldTransform().inverted()[0].mapRect(QRectF(event.rect()))
             if dirty.left() < 246:

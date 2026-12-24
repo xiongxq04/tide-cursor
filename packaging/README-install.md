@@ -9,9 +9,9 @@
 | 方案 ID | 方案名 | 尺寸 | 后台运行 / 忙 |
 | --- | --- | --- | --- |
 | `tide-32-normal` | 潮汐 32 · 常规 | 32 px | 12 帧动画 |
-| `tide-32-static` | 潮汐 32 · 静态 | 32 px | 带缺口的静止环 |
+| `tide-32-static` | 潮汐 32 · 静态 | 32 px | 固定泡泡组 / 静止胖鱼阵 |
 | `tide-48-normal` | 潮汐 48 · 常规 | 48 px | 12 帧动画 |
-| `tide-48-static` | 潮汐 48 · 静态 | 48 px | 带缺口的静止环 |
+| `tide-48-static` | 潮汐 48 · 静态 | 48 px | 固定泡泡组 / 静止胖鱼阵 |
 
 17 个状态按 Windows 方案槽位顺序排列，与系统一致：
 正常选择 Arrow、帮助选择 Help、后台运行 AppStarting、忙 Wait、精确选择 Crosshair、文本选择 IBeam、手写 NWPen、不可用 No、垂直调整大小 SizeNS、水平调整大小 SizeWE、对角调整大小一 SizeNWSE、对角调整大小二 SizeNESW、移动 SizeAll、候选 UpArrow、链接选择 Hand、位置选择 Pin、个人选择 Person。
@@ -69,7 +69,7 @@ powershell -ExecutionPolicy Bypass -File uninstall.ps1 -SystemDefault
 
 - 已在 Windows 11 x64 上验证：68 个方案文件的尺寸、热点、帧长与 Win32 加载回读；`install.ps1` 注册 4 个方案名与备份；`install.ps1 -Scheme tide-32-normal` 应用；`uninstall.ps1` 恢复安装前指针设置并移除方案名与文件；`uninstall.ps1 -SystemDefault` 切回 Windows Aero。
 - 未验证：重启或重新登录后的加载效果；「鼠标属性」窗口内下拉列表与预览的界面显示；100% / 150% 显示缩放与混合缩放双屏；Windows 10 独立机器；真实手感与误点。
-- 普通箭头（Arrow）默认使用 A 稿「尾鳍轮廓」（设计方案主推）；B 稿「内嵌鲸尾」保留在仓库中供对照，尚未定稿。
+- 普通箭头（Arrow）默认使用 A1 稿「正脸圆胖鱼抱箭头」；B 稿 `arrow-b`（侧脸胖鱼趴箭尾）保留在仓库中供对照，未进入方案映射。
 - 本包只改动当前用户（HKCU）设置，不需要管理员权限；不改动其他指针方案或你原有的指针文件。
 
 ## 来源与许可
