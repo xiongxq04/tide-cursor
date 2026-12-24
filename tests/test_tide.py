@@ -5,8 +5,8 @@ from PySide6.QtCore import Qt, QPoint, QPointF, QEvent
 from PySide6.QtGui import QMouseEvent
 from PySide6.QtTest import QTest
 from app import Studio, QApplication, ASSETS, POINTS
-from verify import check, read_cur
-from build_theme import build
+from verify import check, check_schemes, read_cur
+from build_theme import THEME, build, build_schemes
 from cursors import get_cursor, encode_ani
 
 
@@ -54,8 +54,28 @@ def test_repeatable(tmp_path):
 
 def test_sizes():
     results=check()
-    assert sum(row["frames"] for row in results)==32
-    assert sum(row["frames"]*row["ticks_per_frame"] for row in results)==120
+    assert sum(row["frames"] for row in results)==84
+    assert sum(row["frames"]*row["ticks_per_frame"] for row in results)==240
+
+
+def test_schemes(tmp_path):
+    out = tmp_path / "schemes"
+    written = build_schemes(out, ASSETS)
+    assert len(written) == len(THEME["schemes"]) * len(THEME["states"]) == 68
+    for scheme in THEME["schemes"]:
+        folder = out / scheme["id"]
+        assert len(list(folder.iterdir())) == 17
+        for state in THEME["states"]:
+            role = state["static" if scheme["static"] else "role"]
+            spec = THEME["roles"][role]
+            suffix = "ani" if spec.get("frames", 1) > 1 else "cur"
+            assert (folder / f"{state['id']}.{suffix}").read_bytes() == \
+                   (ASSETS / f"{role}-{scheme['size']}.{suffix}").read_bytes()
+
+
+def test_scheme_check():
+    rows = check_schemes()
+    assert len(rows) == len(THEME["schemes"]) * len(THEME["states"]) == 68
 
 
 def test_reject_invalid():

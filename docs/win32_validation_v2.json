@@ -1,0 +1,1912 @@
+{
+  "theme": "潮汐",
+  "version": "0.1.0-rc.1",
+  "resources": [
+    {
+      "file": "arrow-a-32.cur",
+      "width": 32,
+      "hotspot": [
+        4,
+        2
+      ],
+      "frames": 1,
+      "ticks_per_frame": 0,
+      "win32": [
+        32,
+        32,
+        4,
+        2
+      ],
+      "status": "pass"
+    },
+    {
+      "file": "arrow-b-32.cur",
+      "width": 32,
+      "hotspot": [
+        4,
+        2
+      ],
+      "frames": 1,
+      "ticks_per_frame": 0,
+      "win32": [
+        32,
+        32,
+        4,
+        2
+      ],
+      "status": "pass"
+    },
+    {
+      "file": "hand-32.cur",
+      "width": 32,
+      "hotspot": [
+        11,
+        2
+      ],
+      "frames": 1,
+      "ticks_per_frame": 0,
+      "win32": [
+        32,
+        32,
+        11,
+        2
+      ],
+      "status": "pass"
+    },
+    {
+      "file": "text-32.cur",
+      "width": 32,
+      "hotspot": [
+        16,
+        16
+      ],
+      "frames": 1,
+      "ticks_per_frame": 0,
+      "win32": [
+        32,
+        32,
+        16,
+        16
+      ],
+      "status": "pass"
+    },
+    {
+      "file": "working-32.ani",
+      "width": 32,
+      "hotspot": [
+        4,
+        2
+      ],
+      "frames": 12,
+      "ticks_per_frame": 5,
+      "win32": [
+        32,
+        32,
+        4,
+        2
+      ],
+      "status": "pass"
+    },
+    {
+      "file": "help-32.cur",
+      "width": 32,
+      "hotspot": [
+        4,
+        2
+      ],
+      "frames": 1,
+      "ticks_per_frame": 0,
+      "win32": [
+        32,
+        32,
+        4,
+        2
+      ],
+      "status": "pass"
+    },
+    {
+      "file": "crosshair-32.cur",
+      "width": 32,
+      "hotspot": [
+        16,
+        16
+      ],
+      "frames": 1,
+      "ticks_per_frame": 0,
+      "win32": [
+        32,
+        32,
+        16,
+        16
+      ],
+      "status": "pass"
+    },
+    {
+      "file": "pen-32.cur",
+      "width": 32,
+      "hotspot": [
+        4,
+        4
+      ],
+      "frames": 1,
+      "ticks_per_frame": 0,
+      "win32": [
+        32,
+        32,
+        4,
+        4
+      ],
+      "status": "pass"
+    },
+    {
+      "file": "no-32.cur",
+      "width": 32,
+      "hotspot": [
+        16,
+        16
+      ],
+      "frames": 1,
+      "ticks_per_frame": 0,
+      "win32": [
+        32,
+        32,
+        16,
+        16
+      ],
+      "status": "pass"
+    },
+    {
+      "file": "size-ns-32.cur",
+      "width": 32,
+      "hotspot": [
+        16,
+        16
+      ],
+      "frames": 1,
+      "ticks_per_frame": 0,
+      "win32": [
+        32,
+        32,
+        16,
+        16
+      ],
+      "status": "pass"
+    },
+    {
+      "file": "size-we-32.cur",
+      "width": 32,
+      "hotspot": [
+        16,
+        16
+      ],
+      "frames": 1,
+      "ticks_per_frame": 0,
+      "win32": [
+        32,
+        32,
+        16,
+        16
+      ],
+      "status": "pass"
+    },
+    {
+      "file": "size-nwse-32.cur",
+      "width": 32,
+      "hotspot": [
+        16,
+        16
+      ],
+      "frames": 1,
+      "ticks_per_frame": 0,
+      "win32": [
+        32,
+        32,
+        16,
+        16
+      ],
+      "status": "pass"
+    },
+    {
+      "file": "size-nesw-32.cur",
+      "width": 32,
+      "hotspot": [
+        16,
+        16
+      ],
+      "frames": 1,
+      "ticks_per_frame": 0,
+      "win32": [
+        32,
+        32,
+        16,
+        16
+      ],
+      "status": "pass"
+    },
+    {
+      "file": "size-all-32.cur",
+      "width": 32,
+      "hotspot": [
+        16,
+        16
+      ],
+      "frames": 1,
+      "ticks_per_frame": 0,
+      "win32": [
+        32,
+        32,
+        16,
+        16
+      ],
+      "status": "pass"
+    },
+    {
+      "file": "up-arrow-32.cur",
+      "width": 32,
+      "hotspot": [
+        16,
+        2
+      ],
+      "frames": 1,
+      "ticks_per_frame": 0,
+      "win32": [
+        32,
+        32,
+        16,
+        2
+      ],
+      "status": "pass"
+    },
+    {
+      "file": "pin-32.cur",
+      "width": 32,
+      "hotspot": [
+        11,
+        2
+      ],
+      "frames": 1,
+      "ticks_per_frame": 0,
+      "win32": [
+        32,
+        32,
+        11,
+        2
+      ],
+      "status": "pass"
+    },
+    {
+      "file": "person-32.cur",
+      "width": 32,
+      "hotspot": [
+        11,
+        2
+      ],
+      "frames": 1,
+      "ticks_per_frame": 0,
+      "win32": [
+        32,
+        32,
+        11,
+        2
+      ],
+      "status": "pass"
+    },
+    {
+      "file": "wait-32.ani",
+      "width": 32,
+      "hotspot": [
+        16,
+        16
+      ],
+      "frames": 12,
+      "ticks_per_frame": 5,
+      "win32": [
+        32,
+        32,
+        16,
+        16
+      ],
+      "status": "pass"
+    },
+    {
+      "file": "wait-static-32.cur",
+      "width": 32,
+      "hotspot": [
+        16,
+        16
+      ],
+      "frames": 1,
+      "ticks_per_frame": 0,
+      "win32": [
+        32,
+        32,
+        16,
+        16
+      ],
+      "status": "pass"
+    },
+    {
+      "file": "working-static-32.cur",
+      "width": 32,
+      "hotspot": [
+        4,
+        2
+      ],
+      "frames": 1,
+      "ticks_per_frame": 0,
+      "win32": [
+        32,
+        32,
+        4,
+        2
+      ],
+      "status": "pass"
+    },
+    {
+      "file": "arrow-a-48.cur",
+      "width": 48,
+      "hotspot": [
+        6,
+        3
+      ],
+      "frames": 1,
+      "ticks_per_frame": 0,
+      "win32": [
+        48,
+        48,
+        6,
+        3
+      ],
+      "status": "pass"
+    },
+    {
+      "file": "arrow-b-48.cur",
+      "width": 48,
+      "hotspot": [
+        6,
+        3
+      ],
+      "frames": 1,
+      "ticks_per_frame": 0,
+      "win32": [
+        48,
+        48,
+        6,
+        3
+      ],
+      "status": "pass"
+    },
+    {
+      "file": "hand-48.cur",
+      "width": 48,
+      "hotspot": [
+        17,
+        3
+      ],
+      "frames": 1,
+      "ticks_per_frame": 0,
+      "win32": [
+        48,
+        48,
+        17,
+        3
+      ],
+      "status": "pass"
+    },
+    {
+      "file": "text-48.cur",
+      "width": 48,
+      "hotspot": [
+        24,
+        24
+      ],
+      "frames": 1,
+      "ticks_per_frame": 0,
+      "win32": [
+        48,
+        48,
+        24,
+        24
+      ],
+      "status": "pass"
+    },
+    {
+      "file": "working-48.ani",
+      "width": 48,
+      "hotspot": [
+        6,
+        3
+      ],
+      "frames": 12,
+      "ticks_per_frame": 5,
+      "win32": [
+        48,
+        48,
+        6,
+        3
+      ],
+      "status": "pass"
+    },
+    {
+      "file": "help-48.cur",
+      "width": 48,
+      "hotspot": [
+        6,
+        3
+      ],
+      "frames": 1,
+      "ticks_per_frame": 0,
+      "win32": [
+        48,
+        48,
+        6,
+        3
+      ],
+      "status": "pass"
+    },
+    {
+      "file": "crosshair-48.cur",
+      "width": 48,
+      "hotspot": [
+        24,
+        24
+      ],
+      "frames": 1,
+      "ticks_per_frame": 0,
+      "win32": [
+        48,
+        48,
+        24,
+        24
+      ],
+      "status": "pass"
+    },
+    {
+      "file": "pen-48.cur",
+      "width": 48,
+      "hotspot": [
+        6,
+        6
+      ],
+      "frames": 1,
+      "ticks_per_frame": 0,
+      "win32": [
+        48,
+        48,
+        6,
+        6
+      ],
+      "status": "pass"
+    },
+    {
+      "file": "no-48.cur",
+      "width": 48,
+      "hotspot": [
+        24,
+        24
+      ],
+      "frames": 1,
+      "ticks_per_frame": 0,
+      "win32": [
+        48,
+        48,
+        24,
+        24
+      ],
+      "status": "pass"
+    },
+    {
+      "file": "size-ns-48.cur",
+      "width": 48,
+      "hotspot": [
+        24,
+        24
+      ],
+      "frames": 1,
+      "ticks_per_frame": 0,
+      "win32": [
+        48,
+        48,
+        24,
+        24
+      ],
+      "status": "pass"
+    },
+    {
+      "file": "size-we-48.cur",
+      "width": 48,
+      "hotspot": [
+        24,
+        24
+      ],
+      "frames": 1,
+      "ticks_per_frame": 0,
+      "win32": [
+        48,
+        48,
+        24,
+        24
+      ],
+      "status": "pass"
+    },
+    {
+      "file": "size-nwse-48.cur",
+      "width": 48,
+      "hotspot": [
+        24,
+        24
+      ],
+      "frames": 1,
+      "ticks_per_frame": 0,
+      "win32": [
+        48,
+        48,
+        24,
+        24
+      ],
+      "status": "pass"
+    },
+    {
+      "file": "size-nesw-48.cur",
+      "width": 48,
+      "hotspot": [
+        24,
+        24
+      ],
+      "frames": 1,
+      "ticks_per_frame": 0,
+      "win32": [
+        48,
+        48,
+        24,
+        24
+      ],
+      "status": "pass"
+    },
+    {
+      "file": "size-all-48.cur",
+      "width": 48,
+      "hotspot": [
+        24,
+        24
+      ],
+      "frames": 1,
+      "ticks_per_frame": 0,
+      "win32": [
+        48,
+        48,
+        24,
+        24
+      ],
+      "status": "pass"
+    },
+    {
+      "file": "up-arrow-48.cur",
+      "width": 48,
+      "hotspot": [
+        24,
+        3
+      ],
+      "frames": 1,
+      "ticks_per_frame": 0,
+      "win32": [
+        48,
+        48,
+        24,
+        3
+      ],
+      "status": "pass"
+    },
+    {
+      "file": "pin-48.cur",
+      "width": 48,
+      "hotspot": [
+        17,
+        3
+      ],
+      "frames": 1,
+      "ticks_per_frame": 0,
+      "win32": [
+        48,
+        48,
+        17,
+        3
+      ],
+      "status": "pass"
+    },
+    {
+      "file": "person-48.cur",
+      "width": 48,
+      "hotspot": [
+        17,
+        3
+      ],
+      "frames": 1,
+      "ticks_per_frame": 0,
+      "win32": [
+        48,
+        48,
+        17,
+        3
+      ],
+      "status": "pass"
+    },
+    {
+      "file": "wait-48.ani",
+      "width": 48,
+      "hotspot": [
+        24,
+        24
+      ],
+      "frames": 12,
+      "ticks_per_frame": 5,
+      "win32": [
+        48,
+        48,
+        24,
+        24
+      ],
+      "status": "pass"
+    },
+    {
+      "file": "wait-static-48.cur",
+      "width": 48,
+      "hotspot": [
+        24,
+        24
+      ],
+      "frames": 1,
+      "ticks_per_frame": 0,
+      "win32": [
+        48,
+        48,
+        24,
+        24
+      ],
+      "status": "pass"
+    },
+    {
+      "file": "working-static-48.cur",
+      "width": 48,
+      "hotspot": [
+        6,
+        3
+      ],
+      "frames": 1,
+      "ticks_per_frame": 0,
+      "win32": [
+        48,
+        48,
+        6,
+        3
+      ],
+      "status": "pass"
+    }
+  ],
+  "schemes": [
+    {
+      "scheme": "tide-32-normal",
+      "state": "Arrow",
+      "width": 32,
+      "hotspot": [
+        4,
+        2
+      ],
+      "frames": 1,
+      "ticks_per_frame": 0,
+      "win32": [
+        32,
+        32,
+        4,
+        2
+      ],
+      "status": "pass"
+    },
+    {
+      "scheme": "tide-32-normal",
+      "state": "Help",
+      "width": 32,
+      "hotspot": [
+        4,
+        2
+      ],
+      "frames": 1,
+      "ticks_per_frame": 0,
+      "win32": [
+        32,
+        32,
+        4,
+        2
+      ],
+      "status": "pass"
+    },
+    {
+      "scheme": "tide-32-normal",
+      "state": "AppStarting",
+      "width": 32,
+      "hotspot": [
+        4,
+        2
+      ],
+      "frames": 12,
+      "ticks_per_frame": 5,
+      "win32": [
+        32,
+        32,
+        4,
+        2
+      ],
+      "status": "pass"
+    },
+    {
+      "scheme": "tide-32-normal",
+      "state": "Wait",
+      "width": 32,
+      "hotspot": [
+        16,
+        16
+      ],
+      "frames": 12,
+      "ticks_per_frame": 5,
+      "win32": [
+        32,
+        32,
+        16,
+        16
+      ],
+      "status": "pass"
+    },
+    {
+      "scheme": "tide-32-normal",
+      "state": "Crosshair",
+      "width": 32,
+      "hotspot": [
+        16,
+        16
+      ],
+      "frames": 1,
+      "ticks_per_frame": 0,
+      "win32": [
+        32,
+        32,
+        16,
+        16
+      ],
+      "status": "pass"
+    },
+    {
+      "scheme": "tide-32-normal",
+      "state": "IBeam",
+      "width": 32,
+      "hotspot": [
+        16,
+        16
+      ],
+      "frames": 1,
+      "ticks_per_frame": 0,
+      "win32": [
+        32,
+        32,
+        16,
+        16
+      ],
+      "status": "pass"
+    },
+    {
+      "scheme": "tide-32-normal",
+      "state": "NWPen",
+      "width": 32,
+      "hotspot": [
+        4,
+        4
+      ],
+      "frames": 1,
+      "ticks_per_frame": 0,
+      "win32": [
+        32,
+        32,
+        4,
+        4
+      ],
+      "status": "pass"
+    },
+    {
+      "scheme": "tide-32-normal",
+      "state": "No",
+      "width": 32,
+      "hotspot": [
+        16,
+        16
+      ],
+      "frames": 1,
+      "ticks_per_frame": 0,
+      "win32": [
+        32,
+        32,
+        16,
+        16
+      ],
+      "status": "pass"
+    },
+    {
+      "scheme": "tide-32-normal",
+      "state": "SizeNS",
+      "width": 32,
+      "hotspot": [
+        16,
+        16
+      ],
+      "frames": 1,
+      "ticks_per_frame": 0,
+      "win32": [
+        32,
+        32,
+        16,
+        16
+      ],
+      "status": "pass"
+    },
+    {
+      "scheme": "tide-32-normal",
+      "state": "SizeWE",
+      "width": 32,
+      "hotspot": [
+        16,
+        16
+      ],
+      "frames": 1,
+      "ticks_per_frame": 0,
+      "win32": [
+        32,
+        32,
+        16,
+        16
+      ],
+      "status": "pass"
+    },
+    {
+      "scheme": "tide-32-normal",
+      "state": "SizeNWSE",
+      "width": 32,
+      "hotspot": [
+        16,
+        16
+      ],
+      "frames": 1,
+      "ticks_per_frame": 0,
+      "win32": [
+        32,
+        32,
+        16,
+        16
+      ],
+      "status": "pass"
+    },
+    {
+      "scheme": "tide-32-normal",
+      "state": "SizeNESW",
+      "width": 32,
+      "hotspot": [
+        16,
+        16
+      ],
+      "frames": 1,
+      "ticks_per_frame": 0,
+      "win32": [
+        32,
+        32,
+        16,
+        16
+      ],
+      "status": "pass"
+    },
+    {
+      "scheme": "tide-32-normal",
+      "state": "SizeAll",
+      "width": 32,
+      "hotspot": [
+        16,
+        16
+      ],
+      "frames": 1,
+      "ticks_per_frame": 0,
+      "win32": [
+        32,
+        32,
+        16,
+        16
+      ],
+      "status": "pass"
+    },
+    {
+      "scheme": "tide-32-normal",
+      "state": "UpArrow",
+      "width": 32,
+      "hotspot": [
+        16,
+        2
+      ],
+      "frames": 1,
+      "ticks_per_frame": 0,
+      "win32": [
+        32,
+        32,
+        16,
+        2
+      ],
+      "status": "pass"
+    },
+    {
+      "scheme": "tide-32-normal",
+      "state": "Hand",
+      "width": 32,
+      "hotspot": [
+        11,
+        2
+      ],
+      "frames": 1,
+      "ticks_per_frame": 0,
+      "win32": [
+        32,
+        32,
+        11,
+        2
+      ],
+      "status": "pass"
+    },
+    {
+      "scheme": "tide-32-normal",
+      "state": "Pin",
+      "width": 32,
+      "hotspot": [
+        11,
+        2
+      ],
+      "frames": 1,
+      "ticks_per_frame": 0,
+      "win32": [
+        32,
+        32,
+        11,
+        2
+      ],
+      "status": "pass"
+    },
+    {
+      "scheme": "tide-32-normal",
+      "state": "Person",
+      "width": 32,
+      "hotspot": [
+        11,
+        2
+      ],
+      "frames": 1,
+      "ticks_per_frame": 0,
+      "win32": [
+        32,
+        32,
+        11,
+        2
+      ],
+      "status": "pass"
+    },
+    {
+      "scheme": "tide-32-static",
+      "state": "Arrow",
+      "width": 32,
+      "hotspot": [
+        4,
+        2
+      ],
+      "frames": 1,
+      "ticks_per_frame": 0,
+      "win32": [
+        32,
+        32,
+        4,
+        2
+      ],
+      "status": "pass"
+    },
+    {
+      "scheme": "tide-32-static",
+      "state": "Help",
+      "width": 32,
+      "hotspot": [
+        4,
+        2
+      ],
+      "frames": 1,
+      "ticks_per_frame": 0,
+      "win32": [
+        32,
+        32,
+        4,
+        2
+      ],
+      "status": "pass"
+    },
+    {
+      "scheme": "tide-32-static",
+      "state": "AppStarting",
+      "width": 32,
+      "hotspot": [
+        4,
+        2
+      ],
+      "frames": 1,
+      "ticks_per_frame": 0,
+      "win32": [
+        32,
+        32,
+        4,
+        2
+      ],
+      "status": "pass"
+    },
+    {
+      "scheme": "tide-32-static",
+      "state": "Wait",
+      "width": 32,
+      "hotspot": [
+        16,
+        16
+      ],
+      "frames": 1,
+      "ticks_per_frame": 0,
+      "win32": [
+        32,
+        32,
+        16,
+        16
+      ],
+      "status": "pass"
+    },
+    {
+      "scheme": "tide-32-static",
+      "state": "Crosshair",
+      "width": 32,
+      "hotspot": [
+        16,
+        16
+      ],
+      "frames": 1,
+      "ticks_per_frame": 0,
+      "win32": [
+        32,
+        32,
+        16,
+        16
+      ],
+      "status": "pass"
+    },
+    {
+      "scheme": "tide-32-static",
+      "state": "IBeam",
+      "width": 32,
+      "hotspot": [
+        16,
+        16
+      ],
+      "frames": 1,
+      "ticks_per_frame": 0,
+      "win32": [
+        32,
+        32,
+        16,
+        16
+      ],
+      "status": "pass"
+    },
+    {
+      "scheme": "tide-32-static",
+      "state": "NWPen",
+      "width": 32,
+      "hotspot": [
+        4,
+        4
+      ],
+      "frames": 1,
+      "ticks_per_frame": 0,
+      "win32": [
+        32,
+        32,
+        4,
+        4
+      ],
+      "status": "pass"
+    },
+    {
+      "scheme": "tide-32-static",
+      "state": "No",
+      "width": 32,
+      "hotspot": [
+        16,
+        16
+      ],
+      "frames": 1,
+      "ticks_per_frame": 0,
+      "win32": [
+        32,
+        32,
+        16,
+        16
+      ],
+      "status": "pass"
+    },
+    {
+      "scheme": "tide-32-static",
+      "state": "SizeNS",
+      "width": 32,
+      "hotspot": [
+        16,
+        16
+      ],
+      "frames": 1,
+      "ticks_per_frame": 0,
+      "win32": [
+        32,
+        32,
+        16,
+        16
+      ],
+      "status": "pass"
+    },
+    {
+      "scheme": "tide-32-static",
+      "state": "SizeWE",
+      "width": 32,
+      "hotspot": [
+        16,
+        16
+      ],
+      "frames": 1,
+      "ticks_per_frame": 0,
+      "win32": [
+        32,
+        32,
+        16,
+        16
+      ],
+      "status": "pass"
+    },
+    {
+      "scheme": "tide-32-static",
+      "state": "SizeNWSE",
+      "width": 32,
+      "hotspot": [
+        16,
+        16
+      ],
+      "frames": 1,
+      "ticks_per_frame": 0,
+      "win32": [
+        32,
+        32,
+        16,
+        16
+      ],
+      "status": "pass"
+    },
+    {
+      "scheme": "tide-32-static",
+      "state": "SizeNESW",
+      "width": 32,
+      "hotspot": [
+        16,
+        16
+      ],
+      "frames": 1,
+      "ticks_per_frame": 0,
+      "win32": [
+        32,
+        32,
+        16,
+        16
+      ],
+      "status": "pass"
+    },
+    {
+      "scheme": "tide-32-static",
+      "state": "SizeAll",
+      "width": 32,
+      "hotspot": [
+        16,
+        16
+      ],
+      "frames": 1,
+      "ticks_per_frame": 0,
+      "win32": [
+        32,
+        32,
+        16,
+        16
+      ],
+      "status": "pass"
+    },
+    {
+      "scheme": "tide-32-static",
+      "state": "UpArrow",
+      "width": 32,
+      "hotspot": [
+        16,
+        2
+      ],
+      "frames": 1,
+      "ticks_per_frame": 0,
+      "win32": [
+        32,
+        32,
+        16,
+        2
+      ],
+      "status": "pass"
+    },
+    {
+      "scheme": "tide-32-static",
+      "state": "Hand",
+      "width": 32,
+      "hotspot": [
+        11,
+        2
+      ],
+      "frames": 1,
+      "ticks_per_frame": 0,
+      "win32": [
+        32,
+        32,
+        11,
+        2
+      ],
+      "status": "pass"
+    },
+    {
+      "scheme": "tide-32-static",
+      "state": "Pin",
+      "width": 32,
+      "hotspot": [
+        11,
+        2
+      ],
+      "frames": 1,
+      "ticks_per_frame": 0,
+      "win32": [
+        32,
+        32,
+        11,
+        2
+      ],
+      "status": "pass"
+    },
+    {
+      "scheme": "tide-32-static",
+      "state": "Person",
+      "width": 32,
+      "hotspot": [
+        11,
+        2
+      ],
+      "frames": 1,
+      "ticks_per_frame": 0,
+      "win32": [
+        32,
+        32,
+        11,
+        2
+      ],
+      "status": "pass"
+    },
+    {
+      "scheme": "tide-48-normal",
+      "state": "Arrow",
+      "width": 48,
+      "hotspot": [
+        6,
+        3
+      ],
+      "frames": 1,
+      "ticks_per_frame": 0,
+      "win32": [
+        48,
+        48,
+        6,
+        3
+      ],
+      "status": "pass"
+    },
+    {
+      "scheme": "tide-48-normal",
+      "state": "Help",
+      "width": 48,
+      "hotspot": [
+        6,
+        3
+      ],
+      "frames": 1,
+      "ticks_per_frame": 0,
+      "win32": [
+        48,
+        48,
+        6,
+        3
+      ],
+      "status": "pass"
+    },
+    {
+      "scheme": "tide-48-normal",
+      "state": "AppStarting",
+      "width": 48,
+      "hotspot": [
+        6,
+        3
+      ],
+      "frames": 12,
+      "ticks_per_frame": 5,
+      "win32": [
+        48,
+        48,
+        6,
+        3
+      ],
+      "status": "pass"
+    },
+    {
+      "scheme": "tide-48-normal",
+      "state": "Wait",
+      "width": 48,
+      "hotspot": [
+        24,
+        24
+      ],
+      "frames": 12,
+      "ticks_per_frame": 5,
+      "win32": [
+        48,
+        48,
+        24,
+        24
+      ],
+      "status": "pass"
+    },
+    {
+      "scheme": "tide-48-normal",
+      "state": "Crosshair",
+      "width": 48,
+      "hotspot": [
+        24,
+        24
+      ],
+      "frames": 1,
+      "ticks_per_frame": 0,
+      "win32": [
+        48,
+        48,
+        24,
+        24
+      ],
+      "status": "pass"
+    },
+    {
+      "scheme": "tide-48-normal",
+      "state": "IBeam",
+      "width": 48,
+      "hotspot": [
+        24,
+        24
+      ],
+      "frames": 1,
+      "ticks_per_frame": 0,
+      "win32": [
+        48,
+        48,
+        24,
+        24
+      ],
+      "status": "pass"
+    },
+    {
+      "scheme": "tide-48-normal",
+      "state": "NWPen",
+      "width": 48,
+      "hotspot": [
+        6,
+        6
+      ],
+      "frames": 1,
+      "ticks_per_frame": 0,
+      "win32": [
+        48,
+        48,
+        6,
+        6
+      ],
+      "status": "pass"
+    },
+    {
+      "scheme": "tide-48-normal",
+      "state": "No",
+      "width": 48,
+      "hotspot": [
+        24,
+        24
+      ],
+      "frames": 1,
+      "ticks_per_frame": 0,
+      "win32": [
+        48,
+        48,
+        24,
+        24
+      ],
+      "status": "pass"
+    },
+    {
+      "scheme": "tide-48-normal",
+      "state": "SizeNS",
+      "width": 48,
+      "hotspot": [
+        24,
+        24
+      ],
+      "frames": 1,
+      "ticks_per_frame": 0,
+      "win32": [
+        48,
+        48,
+        24,
+        24
+      ],
+      "status": "pass"
+    },
+    {
+      "scheme": "tide-48-normal",
+      "state": "SizeWE",
+      "width": 48,
+      "hotspot": [
+        24,
+        24
+      ],
+      "frames": 1,
+      "ticks_per_frame": 0,
+      "win32": [
+        48,
+        48,
+        24,
+        24
+      ],
+      "status": "pass"
+    },
+    {
+      "scheme": "tide-48-normal",
+      "state": "SizeNWSE",
+      "width": 48,
+      "hotspot": [
+        24,
+        24
+      ],
+      "frames": 1,
+      "ticks_per_frame": 0,
+      "win32": [
+        48,
+        48,
+        24,
+        24
+      ],
+      "status": "pass"
+    },
+    {
+      "scheme": "tide-48-normal",
+      "state": "SizeNESW",
+      "width": 48,
+      "hotspot": [
+        24,
+        24
+      ],
+      "frames": 1,
+      "ticks_per_frame": 0,
+      "win32": [
+        48,
+        48,
+        24,
+        24
+      ],
+      "status": "pass"
+    },
+    {
+      "scheme": "tide-48-normal",
+      "state": "SizeAll",
+      "width": 48,
+      "hotspot": [
+        24,
+        24
+      ],
+      "frames": 1,
+      "ticks_per_frame": 0,
+      "win32": [
+        48,
+        48,
+        24,
+        24
+      ],
+      "status": "pass"
+    },
+    {
+      "scheme": "tide-48-normal",
+      "state": "UpArrow",
+      "width": 48,
+      "hotspot": [
+        24,
+        3
+      ],
+      "frames": 1,
+      "ticks_per_frame": 0,
+      "win32": [
+        48,
+        48,
+        24,
+        3
+      ],
+      "status": "pass"
+    },
+    {
+      "scheme": "tide-48-normal",
+      "state": "Hand",
+      "width": 48,
+      "hotspot": [
+        17,
+        3
+      ],
+      "frames": 1,
+      "ticks_per_frame": 0,
+      "win32": [
+        48,
+        48,
+        17,
+        3
+      ],
+      "status": "pass"
+    },
+    {
+      "scheme": "tide-48-normal",
+      "state": "Pin",
+      "width": 48,
+      "hotspot": [
+        17,
+        3
+      ],
+      "frames": 1,
+      "ticks_per_frame": 0,
+      "win32": [
+        48,
+        48,
+        17,
+        3
+      ],
+      "status": "pass"
+    },
+    {
+      "scheme": "tide-48-normal",
+      "state": "Person",
+      "width": 48,
+      "hotspot": [
+        17,
+        3
+      ],
+      "frames": 1,
+      "ticks_per_frame": 0,
+      "win32": [
+        48,
+        48,
+        17,
+        3
+      ],
+      "status": "pass"
+    },
+    {
+      "scheme": "tide-48-static",
+      "state": "Arrow",
+      "width": 48,
+      "hotspot": [
+        6,
+        3
+      ],
+      "frames": 1,
+      "ticks_per_frame": 0,
+      "win32": [
+        48,
+        48,
+        6,
+        3
+      ],
+      "status": "pass"
+    },
+    {
+      "scheme": "tide-48-static",
+      "state": "Help",
+      "width": 48,
+      "hotspot": [
+        6,
+        3
+      ],
+      "frames": 1,
+      "ticks_per_frame": 0,
+      "win32": [
+        48,
+        48,
+        6,
+        3
+      ],
+      "status": "pass"
+    },
+    {
+      "scheme": "tide-48-static",
+      "state": "AppStarting",
+      "width": 48,
+      "hotspot": [
+        6,
+        3
+      ],
+      "frames": 1,
+      "ticks_per_frame": 0,
+      "win32": [
+        48,
+        48,
+        6,
+        3
+      ],
+      "status": "pass"
+    },
+    {
+      "scheme": "tide-48-static",
+      "state": "Wait",
+      "width": 48,
+      "hotspot": [
+        24,
+        24
+      ],
+      "frames": 1,
+      "ticks_per_frame": 0,
+      "win32": [
+        48,
+        48,
+        24,
+        24
+      ],
+      "status": "pass"
+    },
+    {
+      "scheme": "tide-48-static",
+      "state": "Crosshair",
+      "width": 48,
+      "hotspot": [
+        24,
+        24
+      ],
+      "frames": 1,
+      "ticks_per_frame": 0,
+      "win32": [
+        48,
+        48,
+        24,
+        24
+      ],
+      "status": "pass"
+    },
+    {
+      "scheme": "tide-48-static",
+      "state": "IBeam",
+      "width": 48,
+      "hotspot": [
+        24,
+        24
+      ],
+      "frames": 1,
+      "ticks_per_frame": 0,
+      "win32": [
+        48,
+        48,
+        24,
+        24
+      ],
+      "status": "pass"
+    },
+    {
+      "scheme": "tide-48-static",
+      "state": "NWPen",
+      "width": 48,
+      "hotspot": [
+        6,
+        6
+      ],
+      "frames": 1,
+      "ticks_per_frame": 0,
+      "win32": [
+        48,
+        48,
+        6,
+        6
+      ],
+      "status": "pass"
+    },
+    {
+      "scheme": "tide-48-static",
+      "state": "No",
+      "width": 48,
+      "hotspot": [
+        24,
+        24
+      ],
+      "frames": 1,
+      "ticks_per_frame": 0,
+      "win32": [
+        48,
+        48,
+        24,
+        24
+      ],
+      "status": "pass"
+    },
+    {
+      "scheme": "tide-48-static",
+      "state": "SizeNS",
+      "width": 48,
+      "hotspot": [
+        24,
+        24
+      ],
+      "frames": 1,
+      "ticks_per_frame": 0,
+      "win32": [
+        48,
+        48,
+        24,
+        24
+      ],
+      "status": "pass"
+    },
+    {
+      "scheme": "tide-48-static",
+      "state": "SizeWE",
+      "width": 48,
+      "hotspot": [
+        24,
+        24
+      ],
+      "frames": 1,
+      "ticks_per_frame": 0,
+      "win32": [
+        48,
+        48,
+        24,
+        24
+      ],
+      "status": "pass"
+    },
+    {
+      "scheme": "tide-48-static",
+      "state": "SizeNWSE",
+      "width": 48,
+      "hotspot": [
+        24,
+        24
+      ],
+      "frames": 1,
+      "ticks_per_frame": 0,
+      "win32": [
+        48,
+        48,
+        24,
+        24
+      ],
+      "status": "pass"
+    },
+    {
+      "scheme": "tide-48-static",
+      "state": "SizeNESW",
+      "width": 48,
+      "hotspot": [
+        24,
+        24
+      ],
+      "frames": 1,
+      "ticks_per_frame": 0,
+      "win32": [
+        48,
+        48,
+        24,
+        24
+      ],
+      "status": "pass"
+    },
+    {
+      "scheme": "tide-48-static",
+      "state": "SizeAll",
+      "width": 48,
+      "hotspot": [
+        24,
+        24
+      ],
+      "frames": 1,
+      "ticks_per_frame": 0,
+      "win32": [
+        48,
+        48,
+        24,
+        24
+      ],
+      "status": "pass"
+    },
+    {
+      "scheme": "tide-48-static",
+      "state": "UpArrow",
+      "width": 48,
+      "hotspot": [
+        24,
+        3
+      ],
+      "frames": 1,
+      "ticks_per_frame": 0,
+      "win32": [
+        48,
+        48,
+        24,
+        3
+      ],
+      "status": "pass"
+    },
+    {
+      "scheme": "tide-48-static",
+      "state": "Hand",
+      "width": 48,
+      "hotspot": [
+        17,
+        3
+      ],
+      "frames": 1,
+      "ticks_per_frame": 0,
+      "win32": [
+        48,
+        48,
+        17,
+        3
+      ],
+      "status": "pass"
+    },
+    {
+      "scheme": "tide-48-static",
+      "state": "Pin",
+      "width": 48,
+      "hotspot": [
+        17,
+        3
+      ],
+      "frames": 1,
+      "ticks_per_frame": 0,
+      "win32": [
+        48,
+        48,
+        17,
+        3
+      ],
+      "status": "pass"
+    },
+    {
+      "scheme": "tide-48-static",
+      "state": "Person",
+      "width": 48,
+      "hotspot": [
+        17,
+        3
+      ],
+      "frames": 1,
+      "ticks_per_frame": 0,
+      "win32": [
+        48,
+        48,
+        17,
+        3
+      ],
+      "status": "pass"
+    }
+  ]
+}

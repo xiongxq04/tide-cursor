@@ -17,9 +17,10 @@ draw = api(user.DrawIconEx,integer,ptr,integer,integer,ptr,integer,integer,integ
 flush = api(gdi.GdiFlush,integer)
 
 
+@pytest.mark.parametrize("role",["working","wait"])
 @pytest.mark.parametrize("n",[32,48])
-def test_animated_cursor(n):
-    path=Path(__file__).resolve().parents[1]/"assets"/f"working-{n}.ani"
+def test_animated_cursor(role,n):
+    path=Path(__file__).resolve().parents[1]/"assets"/f"{role}-{n}.ani"
     handle=load(path,n)
     dc=make_dc(None)
     data=ptr()
@@ -35,8 +36,9 @@ def test_animated_cursor(n):
             flush()
             results.append(c.string_at(data,4*n*n))
         assert len(set(results))==12
-        assert len({im[4*n*(n//2):] for im in results})==1
-        assert len({b"".join(im[4*n*y:4*n*y+2*n] for y in range(n)) for im in results})==1
+        if role == "working":
+            assert len({im[4*n*(n//2):] for im in results})==1
+            assert len({b"".join(im[4*n*y:4*n*y+2*n] for y in range(n)) for im in results})==1
     finally:
         select_obj(dc,previous)
         delete_obj(image)
